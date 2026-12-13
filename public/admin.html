@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AtlasPazar — Yönetici (Admin) Paneli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <!-- Yetki Kontrol Ekranı (Admin oturumu yoksa gösterilir) -->
+  <div id="admin-gate" class="gate-box" style="display:none;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+      <div class="sidebar-brand-mark">A</div>
+      <div>
+        <h2 style="font-size:19px;font-weight:800;">AtlasPazar Yönetici Girişi</h2>
+        <p style="font-size:12.5px;color:var(--ink-muted);">Bu alan yalnızca yetkili Admin hesaplarına açıktır.</p>
+      </div>
+    </div>
+    <form id="admin-login-form">
+      <div class="form-group">
+        <label>Yönetici E-posta</label>
+        <input type="email" id="gate-email" class="form-control" value="admin@atlaspazar.com" required />
+      </div>
+      <div class="form-group">
+        <label>Şifre</label>
+        <input type="password" id="gate-password" class="form-control" value="admin123" required />
+      </div>
+      <button type="submit" class="btn btn-accent" style="width:100%;padding:11px;">Yönetici Paneline Gir</button>
+    </form>
+    <div style="margin-top:16px;text-align:center;">
+      <a href="/" style="font-size:13px;color:var(--ink-muted);text-decoration:underline;">← Mağazaya Dön</a>
+    </div>
+  </div>
+
+  <!-- Ana Yönetici Paneli -->
+  <div id="admin-shell" class="admin-shell" style="display:none;">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-mark">A</div>
+        <div>
+          <strong>AtlasPazar</strong>
+          <small>Yönetici Kontrol Paneli</small>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button type="button" class="nav-item active" data-section="dashboard">
+          <span>Genel Bakış</span>
+        </button>
+        <button type="button" class="nav-item" data-section="products">
+          <span>Ürün Yönetimi</span>
+        </button>
+        <button type="button" class="nav-item" data-section="users">
+          <span>Kullanıcılar &amp; Yetkiler</span>
+          <span class="nav-pill" id="pending-users-badge" style="display:none;">0</span>
+        </button>
+        <button type="button" class="nav-item" data-section="orders">
+          <span>Sipariş Yönetimi</span>
+        </button>
+        <button type="button" class="nav-item" data-section="logs">
+          <span>Denetim Kayıtları</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="/" class="sidebar-link">← Mağazayı Görüntüle</a>
+        <button type="button" class="sidebar-link" id="admin-logout-btn" style="border:none;color:#FCA5A5;">Oturumu Kapat</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="topbar">
+        <div>
+          <h1 id="page-title">Genel Bakış</h1>
+          <p id="page-subtitle">Anlık satış, katalog ve kullanıcı onay durumu</p>
+        </div>
+        <div class="admin-user-chip">
+          <span style="width:8px;height:8px;border-radius:50%;background:var(--success);"></span>
+          <span id="admin-user-name">Yönetici</span>
+        </div>
+      </div>
+
+      <!-- BÖLÜM 1: DASHBOARD -->
+      <section id="sec-dashboard" class="admin-section">
+        <div class="kpi-grid" id="kpi-grid"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Kategori Bazlı Satış Geliri</h2>
+            </div>
+            <div id="category-chart"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Son Sistem Hareketleri</h2>
+            </div>
+            <div id="recent-logs-mini"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Son Siparişler</h2>
+          </div>
+          <div class="table-wrap" id="recent-orders-table"></div>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 2: ÜRÜN YÖNETİMİ -->
+      <section id="sec-products" class="admin-section" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <h2>Ürün Kataloğu</h2>
+              <input type="search" id="admin-prod-search" class="form-control" style="width:220px;" placeholder="Ürün veya SKU ara..." />
+              <select id="admin-prod-filter" class="form-control" style="width:170px;">
+                <option value="all">Tüm Ürünler</option>
+                <option value="active">Satışta Olanlar</option>
+                <option value="inactive">Satıştan Kaldırılanlar</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-accent" id="open-add-product-btn">+ Yeni Ürün Ekle</button>
+          </div>
+          <div class="table-wrap" id="admin-products-table"></div>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 3: KULLANICI YÖNETİMİ (TANIMLAMA / ONAYLAMA / YETKİLENDİRME) -->
+      <section id="sec-users" class="admin-section" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Kullanıcı Tanımlama, Onaylama ve Yetkilendirme</h2>
+              <p style="font-size:12.5px;color:var(--ink-muted);margin-top:2px;">
+                Yeni kayıt olan kullanıcıları onaylayın, yönetici/müşteri rolü atayın veya yeni kullanıcı tanımlayın.
+              </p>
+            </div>
+            <button type="button" class="btn btn-accent" id="open-add-user-btn">+ Yeni Kullanıcı Tanımla</button>
+          </div>
+          <div class="table-wrap" id="admin-users-table"></div>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 4: SİPARİŞ YÖNETİMİ -->
+      <section id="sec-orders" class="admin-section" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <h2>Tüm Siparişler</h2>
+          </div>
+          <div class="table-wrap" id="admin-orders-table"></div>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 5: DENETİM KAYITLARI -->
+      <section id="sec-logs" class="admin-section" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <h2>Denetim Kayıtları (Audit Logs)</h2>
+          </div>
+          <div class="table-wrap" id="admin-logs-table"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ÜRÜN EKLE / DÜZENLE MODALI -->
+  <div class="modal-overlay" id="product-form-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="prod-modal-title">Yeni Ürün Ekle</h3>
+        <button type="button" class="btn btn-outline btn-xs" data-close="product-form-modal">Kapat</button>
+      </div>
+      <div class="modal-body">
+        <form id="product-form">
+          <input type="hidden" id="pf-id" />
+          <div class="form-row">
+            <div class="form-group">
+              <label>Ürün Adı</label>
+              <input type="text" id="pf-name" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label>Kategori</label>
+              <select id="pf-category" class="form-control" required></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>SKU Kodu</label>
+              <input type="text" id="pf-sku" class="form-control" placeholder="AP-EL-1099" />
+            </div>
+            <div class="form-group">
+              <label>Stok Adedi</label>
+              <input type="number" id="pf-stock" class="form-control" min="0" value="15" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Satış Fiyatı (₺)</label>
+              <input type="number" id="pf-price" class="form-control" min="0" step="0.01" required />
+            </div>
+            <div class="form-group">
+              <label>Eski / Çizili Fiyat (₺ — Opsiyonel)</label>
+              <input type="number" id="pf-old-price" class="form-control" min="0" step="0.01" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Ürün Görseli (URL veya Dosya Yükle)</label>
+            <div style="display:flex;gap:8px;margin-bottom:6px;">
+              <input type="text" id="pf-image-url" class="form-control" value="/images/products/el-laptop.png" />
+              <label class="btn btn-outline btn-xs" style="margin:0;white-space:nowrap;display:inline-flex;align-items:center;">
+                Dosya Seç
+                <input type="file" id="pf-image-file" accept="image/*" style="display:none;" />
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Açıklama</label>
+            <textarea id="pf-description" class="form-control" rows="3" required></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Satış Durumu</label>
+              <select id="pf-active" class="form-control">
+                <option value="1">Satışta (Aktif)</option>
+                <option value="0">Satıştan Kaldırılmış (Pasif)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Vitrin</label>
+              <select id="pf-featured" class="form-control">
+                <option value="0">Standart</option>
+                <option value="1">Öne Çıkan Ürün</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-accent" style="width:100%;padding:11px;">Ürünü Kaydet</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- KULLANICI TANIMLAMA MODALI -->
+  <div class="modal-overlay" id="user-form-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Yeni Kullanıcı Tanımla</h3>
+        <button type="button" class="btn btn-outline btn-xs" data-close="user-form-modal">Kapat</button>
+      </div>
+      <div class="modal-body">
+        <form id="user-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Ad Soyad</label>
+              <input type="text" id="uf-name" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label>E-posta</label>
+              <input type="email" id="uf-email" class="form-control" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Şifre (En az 6 karakter)</label>
+              <input type="password" id="uf-password" class="form-control" minlength="6" required />
+            </div>
+            <div class="form-group">
+              <label>Telefon</label>
+              <input type="text" id="uf-phone" class="form-control" placeholder="05XX XXX XX XX" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Yetki (Rol)</label>
+              <select id="uf-role" class="form-control">
+                <option value="customer">Müşteri (Customer)</option>
+                <option value="admin">Yönetici (Admin)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Onay Durumu</label>
+              <select id="uf-status" class="form-control">
+                <option value="approved">Onaylı (Aktif)</option>
+                <option value="pending">Onay Bekliyor</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Adres</label>
+            <textarea id="uf-address" class="form-control" rows="2"></textarea>
+          </div>
+          <button type="submit" class="btn btn-accent" style="width:100%;padding:11px;">Kullanıcıyı Tanımla</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

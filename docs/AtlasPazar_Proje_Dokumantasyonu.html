@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>AtlasPazar — Piri Reis Üniversitesi İnternet Programcılığı Proje Raporu</title>
+  <style>
+    @page { size: A4; margin: 20mm 20mm 20mm 22mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, 'Segoe UI', sans-serif;
+      color: #111827;
+      line-height: 1.55;
+      font-size: 10.5pt;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #FFFFFF;
+    }
+    .cover-page {
+      min-height: 248mm;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      page-break-after: always;
+    }
+    .cover-logo { text-align: center; margin: 18px 0 34px; }
+    .cover-logo img { width: 175px; height: 175px; object-fit: contain; }
+    .cover-uni {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 18pt;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.32;
+      margin-bottom: 28px;
+      color: #000000;
+    }
+    .cover-course {
+      text-align: center;
+      font-size: 11.5pt;
+      margin-bottom: 52px;
+      letter-spacing: 0.02em;
+    }
+    .cover-proj {
+      font-size: 11.5pt;
+      line-height: 1.5;
+      margin-bottom: 68px;
+    }
+    .cover-meta p {
+      margin: 0 0 14px;
+      font-size: 11pt;
+    }
+    .cover-meta .gap-top { margin-top: 28px; }
+    h1 {
+      font-size: 12.5pt;
+      font-weight: 800;
+      color: #000000;
+      margin: 22px 0 8px;
+      page-break-after: avoid;
+    }
+    h2, h3 {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #111827;
+      margin: 14px 0 6px;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 9px; text-align: justify; }
+    ul, ol { margin: 0 0 12px; padding-left: 24px; }
+    li { margin-bottom: 6px; text-align: justify; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 9pt; }
+    th { background: #1B365D; color: #FFFFFF; padding: 7px 9px; text-align: left; border: 1px solid #1B365D; }
+    td { padding: 6px 9px; border: 1px solid #CBD5E1; vertical-align: top; }
+    tr:nth-child(even) td { background: #F8FAFC; }
+    .figure { text-align: center; margin: 12px 0 18px; page-break-inside: avoid; }
+    .figure img { max-width: 100%; border: 1px solid #E2E8F0; border-radius: 6px; }
+    .figure figcaption { font-size: 9pt; color: #4B5563; font-style: italic; margin-top: 5px; }
+    .code-block {
+      background: #F4F5F7;
+      border: 1px solid #E2E8F0;
+      border-left: 3px solid #1B365D;
+      border-radius: 5px;
+      padding: 10px 12px;
+      font-family: Consolas, monospace;
+      font-size: 7.8pt;
+      line-height: 1.38;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 6px 0 14px;
+    }
+    .page-break { page-break-before: always; }
+    .print-bar {
+      background: #1B365D; color: #fff; padding: 10px 16px; border-radius: 8px;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;
+    }
+    .print-btn {
+      background: #C2591A; color: #fff; border: none; padding: 8px 14px;
+      border-radius: 6px; font-weight: 700; cursor: pointer;
+    }
+    @media print {
+      body { padding: 0; max-width: none; }
+      .print-bar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <span><strong>Piri Reis Üniversitesi — İnternet Programcılığı Proje Raporu (AtlasPazar)</strong></span>
+    <button class="print-btn" onclick="window.print()">PDF Olarak Kaydet / Yazdır</button>
+  </div>
+
+  <!-- KAPAK SAYFASI -->
+  <section class="cover-page">
+    <div class="cover-logo"><img src="diagrams/pru_logo.png" alt="Piri Reis Üniversitesi Logosu" /></div>
+    <div class="cover-uni">PİRİ REİS ÜNİVERSİTESİ BİLGİSAYAR<br/>PROGRAMCILIĞI BÖLÜMÜ</div>
+    <div class="cover-course">İNTERNET PROGRAMCILIĞI BIP2035</div>
+    <div class="cover-proj">PROJE ADI: ATLASPAZAR; Çok Kategorili, Rol Tabanlı Yetkilendirme ve ACID Stok Yönetimli Tam Fonksiyonel E-Ticaret Web Uygulaması</div>
+    <div class="cover-meta">
+      <p>MİRAY ÖZDEMİR 20240108041</p>
+      <p>BERKE BERAT GÜNEŞ 20240108039</p>
+      <p class="gap-top">ÖĞRETİM GÖREVLİSİ: ERKAN AYDIN</p>
+      <p>PROJE VERİLİŞ TARİHİ: 26.10.2026</p>
+      <p>PROJE TESLİM TARİHİ: 23.11.2026</p>
+    </div>
+  </section>
+
+  <h1>1. KONU</h1>
+  <p>Bu projenin konusu; modern web tarayıcıları üzerinde çalışan, SQLite ilişkisel veritabanı destekli, çok kategorili (Elektronik, Moda &amp; Giyim, Ev &amp; Yaşam, Kitap &amp; Kültür) bir elektronik ticaret web uygulamasının (AtlasPazar) tasarlanması ve geliştirilmesidir. Uygulama; Yönetici (Admin), Onaylı Kullanıcı (Müşteri), Onay Bekleyen Üye ve Yetkisiz Kullanıcı (Misafir) rollerini birbirinden ayırarak ürün yönetimi, kullanıcı onaylama/yetkilendirme, sepet, indirim kuponu ve atomik stok düşümlü satın alma süreçlerini uçtan uca sunmaktadır.</p>
+
+  <h1>2. AMAÇ</h1>
+  <p>Bu çalışmanın temel amacı, güvenli kimlik doğrulama ve rol tabanlı erişim denetimi ilkelerine uygun, gerçek zamanlı envanter ve sipariş yönetimi sağlayan tam fonksiyonel bir internet alışveriş platformu geliştirmektir. Projenin alt amaçları şu şekilde sıralanabilir:</p>
+  <ul>
+    <li><strong>Kapsamlı Yönetici (Admin) Kontrolü Sağlamak:</strong> Yöneticilerin sisteme yeni ürün ekleyebilmesi, mevcut ürünleri düzenleyebilmesi veya kalıcı olarak çıkarabilmesi, satır içi hızlı fiyat güncellemesi yapabilmesi ve ürünleri tek tıkla satıştan kaldırıp tekrar satışa alabilmesi.</li>
+    <li><strong>Kullanıcı Tanımlama, Onaylama ve Yetkilendirme Mekanizması Kurmak:</strong> Yeni kayıt olan kullanıcıların yönetici onayından (pending &rarr; approved) geçerek alışveriş yetkisi kazanmasını sağlamak; yöneticilerin yeni kullanıcı tanımlayabilmesine ve rollerini (Admin/Müşteri) güncelleyebilmesine olanak tanımak.</li>
+    <li><strong>Yetkisiz Kullanıcı Kısıtlamasını Sunucu Düzeyinde Garanti Etmek:</strong> Misafirlerin ve onay bekleyen hesapların yalnızca sitede gezinebilmesini sağlamak; sepete ekleme, satın alma ve admin erişimlerini hem arayüzde hem REST API katmanında (401/403) engellemek.</li>
+    <li><strong>Kesintisiz ve Güvenli Müşteri Alışveriş Deneyimi Sunmak:</strong> Onaylı müşterilerin filtreleme yapabilmesi, ürün ve miktar seçerek sepete ekleyebilmesi, kupon (ATLAS10) uygulayabilmesi, sipariş oluşturabilmesi, favori ve yorum yönetebilmesi.</li>
+    <li><strong>Veritabanı Bütünlüğü ve Stok Tutarlılığını Korumak:</strong> 3NF tasarlanmış 10 tablolu SQLite veritabanı ve ACID işlemler ile negatif stok ve tutarsızlıkları önlemek.</li>
+  </ul>
+
+  <h1>3. HANGİ BİLİMSEL YÖNTEM VEYA YÖNTEMLER KULLANILDI?</h1>
+  <p>Projenin analiz, tasarım, geliştirme ve doğrulama süreçlerinde yazılım mühendisliği ve bilgisayar bilimlerinin aşağıdaki temel bilimsel yöntem ve yaklaşımlarından yararlanılmıştır:</p>
+  <ol>
+    <li><strong>Rol Tabanlı Erişim Kontrolü (RBAC):</strong> NIST RBAC modeline uygun olarak yetkiler rollere (Misafir, Onay Bekleyen, Müşteri, Admin) bağlanmış ve tüm korumalı API uç noktaları merkezi ara katmanlarla (requireApprovedUser, requireAdmin) denetlenmiştir.</li>
+    <li><strong>Atomik İşlem Yönetimi (ACID Transaction Model):</strong> Satın alma sırasında stok kontrolü, sipariş kaydı, stok düşümü ve sepet temizliği SQLite <code>BEGIN IMMEDIATE ... COMMIT</code> bloğu içinde atomik olarak yürütülmüştür.</li>
+    <li><strong>İlişkisel Veritabanı Modelleme ve Normalizasyon (1NF–3NF):</strong> 10 tabloluk E-R modeli kurularak tüm varlıklar PK/FK ve CHECK kısıtlarıyla bağlanmıştır.</li>
+    <li><strong>Üç Katmanlı Modüler Yazılım Mimarisi:</strong> Sunum (public/), iş mantığı &amp; güvenlik (src/routes/, src/middleware/) ve veri erişim (src/db/) katmanları ayrıştırılmıştır.</li>
+    <li><strong>İteratif (Yinelemeli) Geliştirme ve Otomatik Entegrasyon Testi:</strong> Sistem 5 aşamada geliştirilmiş ve izole test veritabanında çalışan otomatik kara-kutu entegrasyon testleriyle (node:test — 4/4 PASS) doğrulanmıştır.</li>
+  </ol>
+
+  <h1>4. TARİHÇE VE TEMEL BİLGİLER</h1>
+  <h2>4.1. Elektronik Ticaret ve Web Programlama Tarihçesi</h2>
+  <p>Elektronik ticaretin temelleri 1960'ların sonundaki EDI sistemlerine ve Michael Aldrich'in 1979'daki çevrimiçi alışveriş prototipine dayanmaktadır. 1990'da World Wide Web'in geliştirilmesi ve 1994'te SSL şifrelemesinin yaygınlaşmasıyla güvenli çevrimiçi satışlar başlamış; 1995'te Amazon ve eBay'in kurulmasıyla küresel ölçeğe taşınmıştır. Günümüzde modern e-ticaret uygulamaları JSON tabanlı RESTful API'ler, ilişkisel veritabanları ve rol tabanlı güvenlik mimarileri üzerinde yükselmektedir.</p>
+
+  <h2>4.2. Kullanılan Temel Teknolojiler ve Kavramlar</h2>
+  <ul>
+    <li><strong>Node.js (v24) ve Express.js:</strong> Olay güdümlü sunucu çalışma zamanı ve modüler REST API yönlendirme çatısıdır.</li>
+    <li><strong>İlişkisel Veritabanı Yönetim Sistemi (SQLite — node:sqlite):</strong> ACID uyumlu, sıfır kurulumlu, <code>PRAGMA foreign_keys = ON</code> ve WAL destekli ilişkisel veritabanı motorudur.</li>
+    <li><strong>REST API ve CRUD İşlemleri:</strong> HTTP GET, POST, PUT/PATCH ve DELETE metotlarıyla oluşturma, okuma, güncelleme ve silme işlemlerini yürütür.</li>
+    <li><strong>Kriptografik Güvenlik (scrypt, JWT, XSS &amp; SQL Injection Koruması):</strong> Rastgele salt + scrypt parola özetleme, JWT oturum doğrulaması ve parametreli SQL sorgularıyla tam güvenlik sağlar.</li>
+  </ul>
+
+  <h1>5. YAPILAN ÇALIŞMANIN ANLATILMASI</h1>
+  <p>Geliştirilen <strong>AtlasPazar</strong> web uygulaması, yetkisiz ziyaretçiden yönetici onayına ve atomik satın alma sürecine kadar beş ana modülden oluşmaktadır:</p>
+
+  <h2>5.1. Yetkisiz Kullanıcı (Misafir) Gezinme ve Çok Kategorili Ürün Kataloğu Modülü</h2>
+  <p>Uygulama açıldığında kullanıcıyı 4 ana kategoride 16 ürün sunan mağaza arayüzü karşılar. Giriş yapmamış misafir kullanıcılar ürünleri, kategorileri, filtreleri ve detayları inceleyebilir ancak sepete ekleme veya satın alma girişiminde arayüzden giriş modalına yönlendirilir ve API tarafında HTTP 401 ile engellenir.</p>
+  <figure class="figure"><img src="screenshots/01_magaza_misafir.png" alt="Ana Sayfa Misafir Modu" /><figcaption>Şekil 5.1: AtlasPazar Ana Sayfa — Misafir (Yetkisiz) Modu Bilgi Şeridi ve Öne Çıkan Ürün Vitrini</figcaption></figure>
+  <figure class="figure"><img src="screenshots/storefront_catalog.png" alt="Ürün Kataloğu" /><figcaption>Şekil 5.2: Çok Kategorili Ürün Kataloğu, Fiyat/Stok Filtreleri ve Ürün Kartları</figcaption></figure>
+
+  <h2>5.2. Kullanıcı Kayıt, Giriş ve Yönetici Onay Modülü (Authentication &amp; RBAC)</h2>
+  <p>Yeni kayıt olan kullanıcılar 'pending' (Onay Bekliyor) statüsünde kaydedilir ve yönetici onaylayana kadar yalnızca sitede gezinebilir (sepet/sipariş girişimi HTTP 403 ile engellenir).</p>
+  <figure class="figure"><img src="screenshots/02_giris_kayit_modal.png" alt="Giriş Kayıt Modalı" /><figcaption>Şekil 5.3: Kullanıcı Giriş / Kayıt Modalı ve Demo Hesap Seçimi</figcaption></figure>
+  <table><thead><tr><th>Sistem İşlevi</th><th>Misafir (Yetkisiz)</th><th>Onay Bekleyen</th><th>Onaylı Müşteri</th><th>Yönetici (Admin)</th></tr></thead><tbody><tr><td>Ürünleri, kategorileri, teknik özellikleri ve yorumları görüntüleme</td><td>Evet</td><td>Evet</td><td>Evet</td><td>Evet</td></tr><tr><td>Canlı arama, fiyat aralığı, stok filtresi ve sıralama</td><td>Evet</td><td>Evet</td><td>Evet</td><td>Evet</td></tr><tr><td>Ürün seçme, miktar belirleme ve sepete ekleme</td><td>Hayır (401)</td><td>Hayır (403)</td><td>Evet</td><td>Evet</td></tr><tr><td>Kupon doğrulama (ATLAS10) ve atomik satın alma</td><td>Hayır (401)</td><td>Hayır (403)</td><td>Evet</td><td>Evet</td></tr><tr><td>Sipariş geçmişi, favoriler ve ürün değerlendirmesi</td><td>Hayır (401)</td><td>Hayır (403)</td><td>Evet</td><td>Evet</td></tr><tr><td>Ürün ekleme, düzenleme, hızlı fiyat güncelleme</td><td>Hayır</td><td>Hayır</td><td>Hayır (403)</td><td>Evet</td></tr><tr><td>Ürünü satıştan kaldırma / satışa alma ve kalıcı çıkarma</td><td>Hayır</td><td>Hayır</td><td>Hayır (403)</td><td>Evet</td></tr><tr><td>Kullanıcı tanımlama, onaylama ve yetkilendirme (Admin/Müşteri)</td><td>Hayır</td><td>Hayır</td><td>Hayır (403)</td><td>Evet</td></tr><tr><td>Sipariş durumu yönetimi ve denetim kayıtları (Audit Logs)</td><td>Hayır</td><td>Hayır</td><td>Hayır (403)</td><td>Evet</td></tr></tbody></table>
+
+  <h2>5.3. Ürün Detayı, Miktar Seçimi, Sepet, Kupon ve Atomik Satın Alma Modülü</h2>
+  <p>Onaylı müşteriler stok limitli miktar seçerek sepete ürün ekleyebilir, ATLAS10 kuponuyla indirim uygulayabilir ve ACID transaction güvencesiyle sipariş verip stokları güncelleyebilir.</p>
+  <figure class="figure"><img src="screenshots/03_sepet_ve_kupon.png" alt="Sepet ve Kupon" /><figcaption>Şekil 5.4: Onaylı Müşteri Sepet Çekmecesi ve ATLAS10 Kupon İndirimi</figcaption></figure>
+
+  <h2>5.4. Yönetici (Admin) Dashboard ve Ürün/Fiyat/Satış Durumu Yönetim Modülü</h2>
+  <p>Yönetici panelinde ciro/stok KPI metrikleri, kategori bazlı satış grafiği, yeni ürün ekleme, satır içi hızlı fiyat güncelleme, tek tıkla satıştan kaldırma/satışa alma ve kalıcı ürün çıkarma işlemleri gerçekleştirilir.</p>
+  <figure class="figure"><img src="screenshots/04a_admin_dashboard.png" alt="Admin Dashboard" /><figcaption>Şekil 5.5: Yönetici Genel Bakış Paneli — KPI Kartları ve Kategori Satış Grafiği</figcaption></figure>
+  <figure class="figure"><img src="screenshots/04_admin_urun_yonetimi.png" alt="Admin Ürün Yönetimi" /><figcaption>Şekil 5.6: Yönetici Ürün Yönetimi — Hızlı Fiyat Güncelleme, Satıştan Kaldırma ve Çıkarma</figcaption></figure>
+
+  <h2>5.5. Yönetici (Admin) Kullanıcı Tanımlama, Onaylama, Yetkilendirme ve Denetim Modülü</h2>
+  <p>Yönetici, onay bekleyen üyeleri (ör. Zeynep Kaya) tek tıkla onaylayabilir, Admin/Müşteri yetkisi atayabilir, yeni kullanıcı tanımlayabilir ve denetim kayıtlarını inceleyebilir.</p>
+  <figure class="figure"><img src="screenshots/05_admin_kullanici_onay.png" alt="Admin Kullanıcı Onay" /><figcaption>Şekil 5.7: Yönetici Kullanıcı Yönetimi — Onaylama, Yetkilendirme ve Tanımlama</figcaption></figure>
+  <table><thead><tr><th>Test Kodu</th><th>Doğrulanan Otomatik Entegrasyon Testi (npm test)</th><th>Sonuç</th></tr></thead><tbody><tr><td>T-01</td><td>Yetkisiz kullanıcı (Misafir) katalog gezebilir; sepet, satın alma ve admin erişimi 401 ile engellenir</td><td>BAŞARILI (PASS)</td></tr><tr><td>T-02</td><td>Yeni kayıt (pending) -&gt; Sepet engeli (403) -&gt; Admin onayı -&gt; Sepet + ATLAS10 kupon + Satın alma + Stok düşümü</td><td>BAŞARILI (PASS)</td></tr><tr><td>T-03</td><td>Admin ürün ekle -&gt; Hızlı fiyat güncelle -&gt; Satıştan kaldır (katalogdan gizlenir) -&gt; Kalıcı çıkar (sil)</td><td>BAŞARILI (PASS)</td></tr><tr><td>T-04</td><td>Admin yeni kullanıcı tanımlama -&gt; Müşteriye Admin yetkisi verme -&gt; Yeni Adminin panele erişimi</td><td>BAŞARILI (PASS)</td></tr></tbody></table>
+
+  <div class="page-break"></div>
+  <h1>6. EK'LER</h1>
+  <h2>EK-1: Veritabanı E-R (Varlık-İlişki) Diyagramı ve Tablo Sözlüğü</h2>
+  <figure class="figure"><img src="diagrams/er_diagram.png" alt="E-R Diyagramı" /><figcaption>Şekil EK-1.1: AtlasPazar SQLite Veritabanı E-R Diyagramı (10 Tablo — 3NF)</figcaption></figure>
+  <table><thead><tr><th>Tablo Adı</th><th>Görevi ve İlişkisel Rolü</th></tr></thead><tbody><tr><td>users</td><td>Kullanıcı hesapları, scrypt şifre özetleri, rol (admin/customer) ve onay durumu (pending/approved/suspended)</td></tr><tr><td>categories</td><td>4 ana ürün kategorisi (Elektronik, Moda &amp; Giyim, Ev &amp; Yaşam, Kitap &amp; Kültür) ve benzersiz slug alanları</td></tr><tr><td>products</td><td>Ürün kataloğu, SKU, satış/eski fiyat, stok adedi, JSON teknik özellikler ve satışta/kaldırıldı (is_active) durumu</td></tr><tr><td>cart_items</td><td>Onaylı kullanıcıların sepet kalemleri ve seçtikleri miktarlar (user_id + product_id UNIQUE kısıtlı)</td></tr><tr><td>orders</td><td>Sipariş üst bilgileri, benzersiz sipariş numarası (AP-2026-XXXX), ara toplam, indirim, kargo, ödeme ve durum</td></tr><tr><td>order_items</td><td>Sipariş anındaki birim fiyat ve ürün adını koruyan sipariş kalem tablosu (fatura tutarlılığı için anlık kopya)</td></tr><tr><td>reviews</td><td>Onaylı kullanıcıların ürünlere verdiği 1–5 arası puanlar ve değerlendirme yorumları</td></tr><tr><td>favorites</td><td>Kullanıcıların favori ürünlerini tutan ilişki tablosu</td></tr><tr><td>coupons</td><td>Yüzde indirimli ve minimum sepet tutarlı promosyon kuponları (ATLAS10, HOSGELDIN15, KAMPUS20)</td></tr><tr><td>audit_logs</td><td>Fiyat güncelleme, satıştan kaldırma, kullanıcı onaylama, yetkilendirme ve sipariş işlemlerinin denetim günlüğü</td></tr></tbody></table>
+
+  <div class="page-break"></div>
+  <h2>EK-2: Uygulama Akış Şemaları (Flowcharts)</h2>
+  <figure class="figure"><img src="diagrams/flowchart_auth_rbac.png" alt="Auth RBAC Akışı" /><figcaption>Şekil EK-2.1: Kimlik Doğrulama, Onay Durumu ve RBAC Akışı</figcaption></figure>
+  <figure class="figure"><img src="diagrams/flowchart_checkout.png" alt="Checkout Akışı" /><figcaption>Şekil EK-2.2: Sepet ve Atomik (ACID) Satın Alma Akışı</figcaption></figure>
+  <figure class="figure"><img src="diagrams/flowchart_admin.png" alt="Admin Akışı" /><figcaption>Şekil EK-2.3: Yönetici Ürün ve Kullanıcı Yönetim Akışı</figcaption></figure>
+
+  <div class="page-break"></div>
+  <h2>EK-3: Sistem Algoritmaları (Sözde Kod / Pseudocode)</h2>
+  <h3>Algoritma 1: Kimlik Doğrulama, Onay Durumu ve RBAC Yetkilendirme</h3><pre class='code-block'>GİRDİ: HTTP İsteği (Authorization: Bearer &lt;JWT&gt;), Gerekli Yetki Seviyesi (guest | approved | admin)
+ÇIKTI: İzin Ver (next()) veya Hata Yanıtı (401 Unauthorized / 403 Forbidden)
+
+1. İstek başlığından &quot;Bearer &quot; ön ekli JWT token bilgisini ayıkla.
+2. EĞER token yoksa veya geçersiz/süresi dolmuşsa:
+     2.1. EĞER uç nokta herkese açıksa (guest) -&gt; req.user = NULL; next() ile devam et.
+     2.2. DEĞİLSE -&gt; HTTP 401 (&quot;Yetkisiz kullanıcılar yalnızca sitede gezinebilir&quot;) döndür.
+3. Token içindeki user.id ile SQLite &#x27;users&#x27; tablosundan güncel rol ve onay durumunu (status) sorgula.
+4. EĞER kullanıcı bulunamazsa -&gt; HTTP 401 döndür.
+5. EĞER user.status == &#x27;suspended&#x27; ise -&gt; HTTP 403 (&quot;Hesabınız askıya alındı&quot;) döndür.
+6. EĞER uç nokta &#x27;approved&#x27; gerektiriyor VE user.status == &#x27;pending&#x27; ise:
+     -&gt; HTTP 403 (&quot;Hesabınız yönetici onayı beklemektedir&quot;) döndür.
+7. EĞER uç nokta &#x27;admin&#x27; gerektiriyor VE (user.role != &#x27;admin&#x27; VEYA user.status != &#x27;approved&#x27;) ise:
+     -&gt; HTTP 403 (&quot;Yönetici yetkisi gereklidir&quot;) döndür.
+8. req.user = kullanıcı kaydı; next() ile iş mantığı katmanına geç.</pre><h3>Algoritma 2: Stok Kontrollü Atomik (ACID) Satın Alma (Checkout)</h3><pre class='code-block'>GİRDİ: Onaylı Kullanıcı (user_id), Teslimat Adresi, Ödeme Yöntemi, İsteğe Bağlı Kupon Kodu
+ÇIKTI: Oluşturulan Sipariş Nesnesi (order_number, items) veya Geri Alınmış Hata
+
+1. Teslimat adresinin uzunluğunu (&gt;= 10 karakter) doğrula.
+2. SQLite üzerinde &quot;BEGIN IMMEDIATE&quot; ile atomik işlem (transaction) başlat.
+3. Kullanıcının &#x27;cart_items&#x27; kayıtlarını &#x27;products&#x27; tablosu ile JOIN ederek çek.
+4. EĞER sepet boşsa -&gt; ROLLBACK ve HTTP 400 hata fırlat.
+5. Sepetteki her kalem (item) için DÖNGÜ:
+     5.1. EĞER item.is_active != 1 ise -&gt; ROLLBACK (&quot;Ürün satıştan kaldırıldı&quot;).
+     5.2. EĞER item.stock &lt; item.quantity ise -&gt; ROLLBACK (&quot;Yetersiz stok&quot;).
+6. Ara toplamı hesapla: subtotal = TOPLAM(item.price * item.quantity).
+7. EĞER kupon kodu verilmişse:
+     7.1. &#x27;coupons&#x27; tablosundan aktif kuponu kontrol et; subtotal &gt;= min_amount ise indirim hesapla.
+8. Kargo ücretini belirle: subtotal &gt;= 1000 ise 0 ₺, değilse 79.90 ₺.
+9. Genel toplam: total_amount = MAX(0, subtotal - discount + shipping_fee).
+10. &#x27;orders&#x27; tablosuna yeni sipariş kaydı ekle ve benzersiz order_number (AP-2026-XXXX) ata.
+11. Her sepet kalemi için &#x27;order_items&#x27; satırı ekle VE products.stock = products.stock - quantity güncelle.
+12. Kullanıcının &#x27;cart_items&#x27; kayıtlarını sil ve &#x27;audit_logs&#x27; tablosuna denetim kaydı ekle.
+13. &quot;COMMIT&quot; ile tüm değişiklikleri kalıcı hale getir ve HTTP 201 döndür.</pre><h3>Algoritma 3: Dinamik Ürün Arama, Filtreleme ve Sıralama</h3><pre class='code-block'>GİRDİ: Arama Metni (q), Kategori (category), Min/Max Fiyat, Stok Durumu (inStock), Sıralama (sort)
+ÇIKTI: Aktif Ürünler Listesi (Ortalama Puan ve Yorum Sayısı ile)
+
+1. Koşul listesini başlat: conditions = [&quot;p.is_active = 1&quot;], params = [].
+2. EĞER q boş değilse -&gt; LOWER(name, description, sku, category) LIKE ? koşulunu parametrik ekle.
+3. EĞER category != &#x27;all&#x27; ise -&gt; c.slug = ? (veya p.category_id = ?) koşulunu ekle.
+4. EĞER minPrice geçerli sayıysa -&gt; p.price &gt;= ? ekle; maxPrice geçerliyse -&gt; p.price &lt;= ? ekle.
+5. EĞER inStock == true ise -&gt; p.stock &gt; 0 ekle.
+6. Sıralama ölçütünü güvenli beyaz listeden (whitelist) seç (price_asc, price_desc, rating, newest, featured).
+7. products JOIN categories LEFT JOIN reviews GROUP BY p.id sorgusunu parametreli (SQL Injection korumalı) çalıştır.
+8. JSON teknik özelliklerini (specs_json) ayrıştır ve istemciye döndür.</pre><h3>Algoritma 4: Yönetici Ürün Satıştan Kaldırma ve Kullanıcı Onaylama</h3><pre class='code-block'>GİRDİ: Admin İsteği (requireAdmin doğrulaması geçmiş), Hedef Kimliği (id), Yeni Durum
+ÇIKTI: Güncellenmiş Kayıt ve Denetim Günlüğü (Audit Log)
+
+A) ÜRÜN SATIŞTAN KALDIRMA (PATCH /api/admin/products/:id/status):
+   1. &#x27;products&#x27; tablosunda is_active = 0 olarak güncelle.
+   2. Satıştan kaldırılan ürünün açık sepetlerde kalmaması için &#x27;cart_items&#x27; tablosundan ilgili satırları sil.
+   3. &#x27;audit_logs&#x27; tablosuna &#x27;SATISTAN_KALDIRILDI&#x27; kaydı ekle.
+
+B) KULLANICI ONAYLAMA / YETKİLENDİRME (PATCH /api/admin/users/:id/status | /role):
+   1. Yöneticinin kendi hesabını askıya almasını veya kendi Admin yetkisini kaldırmasını engelle.
+   2. &#x27;users&#x27; tablosunda status (&#x27;approved&#x27;|&#x27;pending&#x27;|&#x27;suspended&#x27;) veya role (&#x27;admin&#x27;|&#x27;customer&#x27;) alanını güncelle.
+   3. &#x27;audit_logs&#x27; tablosuna işlemi yapan yönetici ve hedef kullanıcı bilgisiyle denetim kaydı yaz.</pre>
+
+  <div class="page-break"></div>
+  <h2>EK-4: Kaynak Kodlar, REST API Listesi ve Kod Açıklamaları</h2>
+  <table><thead><tr><th>HTTP Metodu</th><th>Uç Nokta (Endpoint)</th><th>Yetki</th><th>Açıklama</th></tr></thead><tbody><tr><td>POST</td><td>/api/auth/register</td><td>Herkes</td><td>Yeni üye kaydı oluşturur (status = &#x27;pending&#x27;, yönetici onayı bekler)</td></tr><tr><td>POST</td><td>/api/auth/login</td><td>Herkes</td><td>E-posta ve scrypt şifre doğrulaması ile JWT erişim bileti üretir</td></tr><tr><td>GET / PUT</td><td>/api/auth/me, /profile</td><td>Girişli</td><td>Oturum bilgisini döndürür ve profil/şifre günceller</td></tr><tr><td>GET</td><td>/api/categories, /api/products</td><td>Herkes (Misafir)</td><td>Aktif ürünleri arar, kategori/fiyat/stok bazlı filtreler ve sıralar</td></tr><tr><td>GET</td><td>/api/products/:id</td><td>Herkes (Misafir)</td><td>Ürün detayı, teknik özellikler ve müşteri yorumlarını döndürür</td></tr><tr><td>POST</td><td>/api/products/:id/reviews</td><td>Onaylı Üye</td><td>Ürüne 1–5 puanlı değerlendirme ve yorum ekler</td></tr><tr><td>GET/POST/PUT/DEL</td><td>/api/cart, /api/cart/:productId</td><td>Onaylı Üye</td><td>Sepeti listeler, stok kontrollü ekler, miktar günceller veya siler</td></tr><tr><td>POST</td><td>/api/cart/validate-coupon</td><td>Onaylı Üye</td><td>Kupon kodunu ve minimum tutarı doğrular</td></tr><tr><td>POST / GET</td><td>/api/orders, /api/orders/my</td><td>Onaylı Üye</td><td>ACID transaction ile sipariş oluşturur, stok düşer ve geçmişi listeler</td></tr><tr><td>GET / POST</td><td>/api/favorites, /favorites/:id</td><td>Onaylı Üye</td><td>Favorileri listeler ve ekle/çıkar (toggle) yapar</td></tr><tr><td>GET</td><td>/api/admin/stats</td><td>Yalnızca Admin</td><td>Toplam ciro, aktif/pasif ürün, onay bekleyen üye ve kategori satış verisi</td></tr><tr><td>GET/POST/PUT/DEL</td><td>/api/admin/products</td><td>Yalnızca Admin</td><td>Ürün ekleme, düzenleme, görsel yükleme (/upload) ve kalıcı çıkarma</td></tr><tr><td>PATCH</td><td>/api/admin/products/:id/price</td><td>Yalnızca Admin</td><td>Satır içi hızlı fiyat güncelleme (indirimde eski fiyatı saklar)</td></tr><tr><td>PATCH</td><td>/api/admin/products/:id/status</td><td>Yalnızca Admin</td><td>Ürünü satıştan kaldırır (is_active=0) veya tekrar satışa açar</td></tr><tr><td>GET/POST/DEL</td><td>/api/admin/users</td><td>Yalnızca Admin</td><td>Tüm kullanıcıları listeler, yeni kullanıcı tanımlar veya siler</td></tr><tr><td>PATCH</td><td>/api/admin/users/:id/status</td><td>Yalnızca Admin</td><td>Bekleyen kullanıcıyı onaylar (approved) veya askıya alır (suspended)</td></tr><tr><td>PATCH</td><td>/api/admin/users/:id/role</td><td>Yalnızca Admin</td><td>Kullanıcı yetkisini değiştirir (admin &lt;-&gt; customer)</td></tr><tr><td>GET / PATCH</td><td>/api/admin/orders, /:id/status</td><td>Yalnızca Admin</td><td>Sipariş durumlarını günceller; iptalde stokları otomatik iade eder</td></tr></tbody></table>
+  <h3>src/db/database.js — Veritabanı Bağlantısı, 3NF Şema ve ACID Transaction Yürütücüsü</h3><p>Node.js v24 yerleşik SQLite (node:sqlite) motorunu Singleton deseniyle yönetir. Yabancı anahtar kısıtları (PRAGMA foreign_keys = ON) ve WAL eşzamanlılık modu etkinleştirilir. Atomik sipariş işlemleri için runTransaction ve yönetici izleme kayıtları için logAudit fonksiyonları burada yer alır.</p><pre class='code-block'>const path = require(&#x27;path&#x27;);
+const fs = require(&#x27;fs&#x27;);
+const { DatabaseSync } = require(&#x27;node:sqlite&#x27;);
+
+const DATA_DIR = path.join(__dirname, &#x27;..&#x27;, &#x27;..&#x27;, &#x27;data&#x27;);
+const DEFAULT_DB_PATH = path.join(DATA_DIR, &#x27;atlaspazar.db&#x27;);
+
+let dbInstance = null;
+let currentDbPath = null;
+
+/**
+ * Veritabanı bağlantısını döndürür (Singleton).
+ * Test ortamında özel veritabanı yolu (DB_PATH) desteklenir.
+ */
+function getDb(customPath = null) {
+  const targetPath = customPath || process.env.DB_PATH || DEFAULT_DB_PATH;
+
+  if (dbInstance &amp;&amp; currentDbPath === targetPath) {
+    return dbInstance;
+  }
+
+  if (dbInstance) {
+    try {
+      dbInstance.close();
+    } catch (_) {
+      // ignore
+    }
+  }
+
+  if (targetPath !== &#x27;:memory:&#x27;) {
+    fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+  }
+
+  dbInstance = new DatabaseSync(targetPath);
+  currentDbPath = targetPath;
+
+  // İlişkisel bütünlük ve eşzamanlılık performansı için PRAGMA ayarları
+  dbInstance.exec(&#x27;PRAGMA foreign_keys = ON;&#x27;);
+  dbInstance.exec(&#x27;PRAGMA journal_mode = WAL;&#x27;);
+
+  initializeSchema(dbInstance);
+  return dbInstance;
+}
+
+/**
+ * Veritabanı şemasını (10 normalize edilmiş tablo — 3NF) oluşturur.
+ */
+function initializeSchema(db) {
+  db.exec(`
+    -- 1. Kullanıcılar Tablosu (Admin, Onaylı Müşteri, Onay Bekleyen, Askıya Alınmış)
+    CREATE TABLE IF NOT EXISTS users (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      full_name TEXT NOT NULL,
+      email TEXT NOT NULL UNIQUE,
+      password_hash TEXT NOT NULL,
+      phone TEXT DEFAULT &#x27;&#x27;,
+      address TEXT DEFAULT &#x27;&#x27;,
+      role TEXT NOT NULL DEFAULT &#x27;customer&#x27; CHECK (role IN (&#x27;admin&#x27;, &#x27;customer&#x27;)),
+      status TEXT NOT NULL DEFAULT &#x27;pending&#x27; CHECK (status IN (&#x27;pending&#x27;, &#x27;approved&#x27;, &#x27;suspended&#x27;)),
+      created_at TEXT NOT NULL DEFAULT (datetime(&#x27;now&#x27;, &#x27;localtime&#x27;)),
+      updated_at TEXT NOT NULL DEFAULT (datetime(&#x27;now&#x27;, &#x27;localtime&#x27;))
+    );
+
+    -- 2. Kategoriler Tablosu
+    CREATE TABLE IF NOT EXISTS categories (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL UNIQUE,
+      slug TEXT NOT NULL UNIQUE,
+      description TEXT DEFAULT &#x27;&#x27;,
+      icon TEXT DEFAULT &#x27;grid&#x27;,
+      created_at TEXT NOT NULL DEFAULT (datetime(&#x27;now&#x27;, &#x27;localtime&#x27;))
+    );
+
+    -- 3. Ürünler Tablosu
+    CREATE TABLE IF NOT EXISTS products (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      category_id INTEGER NOT NULL,
+      name TEXT NOT NULL,
+      slug TEXT NOT NULL UNIQUE,
+      sku TEXT NOT NULL UNIQUE,
+      description TEXT NOT NULL,
+      price REAL NOT NULL CHECK (price &gt;= 0),
+      old_price REAL DEFAULT NULL CHECK (old_price IS NULL OR old_price &gt;= 0),
+      stock INTEGER NOT NULL DEFAULT 0 CHECK (stock &gt;= 0),
+      image_url TEXT NOT NULL DEFAULT &#x27;&#x27;,
+      specs_json TEXT NOT NULL DEFAULT &#x27;{}&#x27;,
+      is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
+      is_featured INTEGER NOT NULL DEFAULT 0 CHECK (is_featured IN (0, 1)),
+      created_at TEXT NOT NULL DEFAULT (datetime(&#x27;now&#x27;, &#x27;localtime&#x27;)),
+      updated_at TEXT NOT NULL DEFAULT (datetime(&#x27;now&#x27;, &#x27;localtime&#x27;)),
+      FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE RESTRICT
+    );
+
+    -- 4. Alışveriş Sepeti Tablosu
+    CREATE TABLE IF NOT EXISTS cart_items (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL,
+      product_id INTEGER NOT NULL,
+      quantity INTEGER NOT NULL DEFAULT 1 CHECK (quantity &gt; 0),
+      added_at TEXT NOT NULL DEFAULT (datetime(&#x27;now&#x27;, &#x27;localtime&#x27;)),
+      UNIQUE(user_id, product_id),
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+      FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+    );
+
+    -- 5. Siparişler Tablosu
+    CREATE TABLE IF NOT EXISTS orders (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      order_number TEXT NOT NULL UNIQUE,
+      user_id INTEGER NOT NULL,
+      status TEXT NOT NULL DEFAULT &#x27;Hazırlanıyor&#x27;
+        CHECK (status IN (&#x27;Hazırlanıyor&#x27;, &#x27;Kargoya Verildi&#x27;, &#x27;Teslim Edildi&#x27;, &#x27;İptal Edildi&#x27;)),
+      subtotal REAL NOT NULL CHECK (subtotal &gt;= 0),
+      discount REAL NOT NULL DEFAULT 0 CHECK (discount &gt;= 0),
+      shipping_fee REAL NOT NULL DEFAULT 0 CHECK (shipping_fee &gt;= 0),
+      total_amount REAL NOT NULL CHECK (total_amount &gt;= 0),
+      coupon_code TEXT DEFAULT NULL,
+      shipping_address TEXT NOT NULL,
+      payment_method TEXT NOT NULL DEFAULT &#x27;Kredi Kartı&#x27;,
+      note TEXT DEFAULT &#x27;&#x27;,</pre><h3>src/middleware/auth.js — scrypt Parola Özetleme, JWT ve RBAC Ara Katmanı</h3><p>Parolalar rastgele 16 byte salt ve crypto.scryptSync ile güvenli biçimde saklanır, timingSafeEqual ile doğrulanır. requireApprovedUser yetkisiz misafirleri (401) ve yönetici onayı bekleyen üyeleri (403) engelleyerek erişim sınırlarını sunucu tarafında garanti altına alır.</p><pre class='code-block'>const crypto = require(&#x27;crypto&#x27;);
+const jwt = require(&#x27;jsonwebtoken&#x27;);
+const { getDb } = require(&#x27;../db/database&#x27;);
+
+const JWT_SECRET = process.env.JWT_SECRET || &#x27;atlaspazar-internet-programciligi-2026-gizli-anahtar&#x27;;
+const JWT_EXPIRES_IN = &#x27;7d&#x27;;
+
+/**
+ * Şifreyi rastgele salt ile Node.js yerleşik scrypt algoritmasıyla güvenli hashler.
+ */
+function hashPassword(password) {
+  const salt = crypto.randomBytes(16).toString(&#x27;hex&#x27;);
+  const derived = crypto.scryptSync(password, salt, 64).toString(&#x27;hex&#x27;);
+  return `${salt}:${derived}`;
+}
+
+/**
+ * Düz metin şifreyi veritabanındaki hash ile zamanlama saldırısına karşı güvenli biçimde doğrular.
+ */
+function verifyPassword(password, storedHash) {
+  const [salt, keyHex] = String(storedHash).split(&#x27;:&#x27;);
+  if (!salt || !keyHex) return false;
+  const derived = crypto.scryptSync(password, salt, 64);
+  const keyBuf = Buffer.from(keyHex, &#x27;hex&#x27;);
+  if (derived.length !== keyBuf.length) return false;
+  return crypto.timingSafeEqual(derived, keyBuf);
+}
+
+/**
+ * Kullanıcı için JWT erişim bileti üretir.
+ */
+function signToken(user) {
+  return jwt.sign(
+    { id: user.id, email: user.email, role: user.role },
+    JWT_SECRET,
+    { expiresIn: JWT_EXPIRES_IN }
+  );
+}
+
+/**
+ * HTTP Authorization header üzerinden token çözer ve kullanıcıyı veritabanından güncel olarak çeker.
+ */
+function extractUserFromRequest(req) {
+  const authHeader = req.headers.authorization || &#x27;&#x27;;
+  if (!authHeader.startsWith(&#x27;Bearer &#x27;)) return null;
+  const token = authHeader.slice(7).trim();
+  if (!token) return null;
+
+  try {
+    const payload = jwt.verify(token, JWT_SECRET);
+    const db = getDb();
+    const user = db.prepare(`
+      SELECT id, full_name, email, phone, address, role, status, created_at, updated_at
+      FROM users WHERE id = ?
+    `).get(payload.id);
+    return user || null;
+  } catch (_) {
+    return null;
+  }
+}
+
+/**
+ * İsteğe bağlı kimlik doğrulama: Misafir ziyaretçilere de izin verir.
+ */
+function optionalAuth(req, _res, next) {
+  req.user = extractUserFromRequest(req);
+  next();
+}
+
+/**
+ * Sadece giriş yapmış kullanıcıları kabul eder (onay durumu ne olursa olsun profil bilgisi için).
+ */
+function requireLogin(req, res, next) {
+  const user = extractUserFromRequest(req);
+  if (!user) {
+    return res.status(401).json({
+      error: &#x27;Bu işlem için giriş yapmanız gerekmektedir. Yetkisiz ziyaretçiler yalnızca sitede gezinebilir.&#x27;
+    });
+  }
+  if (user.status === &#x27;suspended&#x27;) {
+    return res.status(403).json({
+      error: &#x27;Hesabınız yönetici tarafından askıya alınmıştır.&#x27;
+    });
+  }
+  req.user = user;
+  next();
+}
+
+/**
+ * Onaylı (approved) kullanıcı gerektirir.
+ * Misafir (yetkisiz) veya admin onayı bekleyen kullanıcıların alışveriş/sepet/yorum yapmasını engeller.
+ */
+function requireApprovedUser(req, res, next) {
+  const user = extractUserFromRequest(req);
+  if (!user) {
+    return res.status(401).json({
+      error: &#x27;Alışveriş yapmak için giriş yapmanız gerekmektedir. Yetkisiz kullanıcılar sadece sitede gezinebilir.&#x27;,
+      code: &#x27;GUEST_RESTRICTED&#x27;
+    });
+  }
+  if (user.status === &#x27;pending&#x27;) {
+    return res.status(403).json({
+      error: &#x27;Hesabınız henüz yönetici tarafından onaylanmadı. Onaylanana kadar yalnızca ürünleri inceleyebilirsiniz.&#x27;,
+      code: &#x27;APPROVAL_PENDING&#x27;
+    });
+  }
+  if (user.status === &#x27;suspended&#x27;) {
+    return res.status(403).json({
+      error: &#x27;Hesabınız askıya alınmıştır. Lütfen yönetici ile iletişime geçiniz.&#x27;,
+      code: &#x27;ACCOUNT_SUSPENDED&#x27;
+    });
+  }
+  req.user = user;
+  next();
+}
+
+/**
+ * Yönetici (Admin) yetkisi gerektirir (RBAC).
+ */
+function requireAdmin(req, res, next) {
+  const user = extractUserFromRequest(req);
+  if (!user) {
+    return res.status(401).json({
+      error: &#x27;Yönetici paneline erişmek için giriş yapmalısınız.&#x27;,
+      code: &#x27;UNAUTHORIZED&#x27;
+    });
+  }
+  if (user.status !== &#x27;approved&#x27; || user.role !== &#x27;admin&#x27;) {
+    return res.status(403).json({
+      error: &#x27;Bu işlem için yönetici (Admin) yetkisi gerekmektedir.&#x27;,</pre><h3>src/routes/orders.js — ACID Atomik Satın Alma ve Stok Güncelleme Rotası</h3><p>Satın alma (POST /api/orders) isteğinde aktif ürün kontrolü, stok yeterliliği, kupon indirimi, sipariş/kalem kaydı, stok düşümü ve sepet temizliği tek bir BEGIN IMMEDIATE ... COMMIT işlemi içinde atomik olarak yürütülür.</p><pre class='code-block'>const express = require(&#x27;express&#x27;);
+const { getDb, runTransaction, logAudit } = require(&#x27;../db/database&#x27;);
+const { requireApprovedUser } = require(&#x27;../middleware/auth&#x27;);
+
+const router = express.Router();
+
+// Sadece onaylı kullanıcılar sipariş oluşturabilir ve kendi siparişlerini görebilir
+router.use(requireApprovedUser);
+
+// Yeni Sipariş Oluştur (Satın Alma — ACID Atomik Transaction)
+router.post(&#x27;/&#x27;, (req, res) =&gt; {
+  try {
+    const {
+      shipping_address,
+      payment_method = &#x27;Kredi Kartı&#x27;,
+      coupon_code = &#x27;&#x27;,
+      note = &#x27;&#x27;
+    } = req.body || {};
+
+    const cleanAddress = String(shipping_address || req.user.address || &#x27;&#x27;).trim();
+    if (cleanAddress.length &lt; 10) {
+      return res.status(400).json({ error: &#x27;Lütfen en az 10 karakter uzunluğunda geçerli bir teslimat adresi giriniz.&#x27; });
+    }
+
+    const allowedPayments = [&#x27;Kredi Kartı&#x27;, &#x27;Banka Kartı&#x27;, &#x27;Havale / EFT&#x27;, &#x27;Kapıda Ödeme&#x27;];
+    const safePayment = allowedPayments.includes(payment_method) ? payment_method : &#x27;Kredi Kartı&#x27;;
+
+    const db = getDb();
+
+    const createdOrder = runTransaction(db, () =&gt; {
+      const cartItems = db.prepare(`
+        SELECT ci.product_id, ci.quantity,
+               p.name, p.price, p.stock, p.is_active, p.image_url
+        FROM cart_items ci
+        JOIN products p ON p.id = ci.product_id
+        WHERE ci.user_id = ?
+      `).all(req.user.id);
+
+      if (cartItems.length === 0) {
+        const err = new Error(&#x27;Sepetiniz boş. Satın alma işlemi için önce ürün ekleyiniz.&#x27;);
+        err.statusCode = 400;
+        throw err;
+      }
+
+      // Her ürün için aktiflik ve stok kontrolü
+      for (const item of cartItems) {
+        if (item.is_active !== 1) {
+          const err = new Error(`&quot;${item.name}&quot; satıştan kaldırıldığı için sipariş oluşturulamadı.`);
+          err.statusCode = 400;
+          throw err;
+        }
+        if (item.stock &lt; item.quantity) {
+          const err = new Error(`&quot;${item.name}&quot; için yeterli stok yok (Kalan stok: ${item.stock}).`);
+          err.statusCode = 400;
+          throw err;
+        }
+      }
+
+      const subtotal = Number(
+        cartItems.reduce((sum, i) =&gt; sum + i.price * i.quantity, 0).toFixed(2)
+      );
+
+      let discount = 0;
+      let appliedCoupon = null;
+      const cleanCoupon = String(coupon_code || &#x27;&#x27;).trim().toUpperCase();
+      if (cleanCoupon) {
+        const coupon = db.prepare(&#x27;SELECT * FROM coupons WHERE UPPER(code) = ? AND is_active = 1&#x27;).get(cleanCoupon);
+        if (!coupon) {
+          const err = new Error(&#x27;Girilen kupon kodu geçersiz veya aktif değil.&#x27;);
+          err.statusCode = 400;
+          throw err;
+        }
+        if (subtotal &lt; coupon.min_amount) {
+          const err = new Error(`&quot;${coupon.code}&quot; kuponu en az ${coupon.min_amount} ₺ sepet tutarı gerektirir.`);
+          err.statusCode = 400;
+          throw err;
+        }
+        discount = Number(((subtotal * coupon.discount_percent) / 100).toFixed(2));
+        appliedCoupon = coupon.code;
+      }
+
+      const shippingFee = subtotal &gt;= 1000 ? 0 : 79.9;
+      const totalAmount = Number(Math.max(0, subtotal - discount + shippingFee).toFixed(2));
+
+      const seq = db.prepare(&#x27;SELECT COALESCE(MAX(id), 0) + 1001 AS next_num FROM orders&#x27;).get().next_num;
+      const orderNumber = `AP-2026-${seq}`;
+
+      const orderRes = db.prepare(`
+        INSERT INTO orders
+          (order_number, user_id, status, subtotal, discount, shipping_fee, total_amount, coupon_code, shipping_address, payment_method, note)
+        VALUES (?, ?, &#x27;Hazırlanıyor&#x27;, ?, ?, ?, ?, ?, ?, ?, ?)
+      `).run(
+        orderNumber,
+        req.user.id,
+        subtotal,
+        discount,
+        shippingFee,
+        totalAmount,
+        appliedCoupon,
+        cleanAddress,
+        safePayment,
+        String(note || &#x27;&#x27;).trim()
+      );
+
+      const orderId = orderRes.lastInsertRowid;
+
+      const insertItem = db.prepare(`
+        INSERT INTO order_items (order_id, product_id, product_name, product_image, unit_price, quantity, line_total)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+      `);
+      const decrementStock = db.prepare(`
+        UPDATE products
+        SET stock = stock - ?, updated_at = datetime(&#x27;now&#x27;, &#x27;localtime&#x27;)
+        WHERE id = ?
+      `);
+
+      for (const item of cartItems) {
+        const lineTotal = Number((item.price * item.quantity).toFixed(2));
+        insertItem.run(orderId, item.product_id, item.name, item.image_url, item.price, item.quantity, lineTotal);
+        decrementStock.run(item.quantity, item.product_id);
+      }
+
+      // Sepeti temizle
+      db.prepare(&#x27;DELETE FROM cart_items WHERE user_id = ?&#x27;).run(req.user.id);
+
+      // Denetim kaydı
+      logAudit(db, {
+        actorId: req.user.id,
+        actorName: req.user.full_name,
+        action: &#x27;SIPARIS_OLUSTURULDU&#x27;,
+        targetType: &#x27;order&#x27;,
+        targetId: orderId,
+        details: `${orderNumber} numaralı sipariş oluşturuldu (${totalAmount.toLocaleString(&#x27;tr-TR&#x27;)} ₺, ${cartItems.length} kalem).`
+      });</pre><h3>src/routes/admin.js — Yönetici Hızlı Fiyat Güncelleme, Satıştan Kaldırma ve Ürün Çıkarma</h3><p>requireAdmin ara katmanıyla korunan bu modül; satır içi hızlı fiyat güncelleme (PATCH /products/:id/price), satıştan kaldırma (PATCH /products/:id/status), kalıcı ürün çıkarma (DELETE /products/:id), kullanıcı tanımlama (POST /users), onaylama (PATCH /users/:id/status) ve yetkilendirme (PATCH /users/:id/role) uç noktalarını içerir.</p><pre class='code-block'>    res.json({ message: &#x27;Ürün bilgileri güncellendi.&#x27;, product: updated });
+  } catch (err) {
+    res.status(500).json({ error: &#x27;Ürün güncellenemedi.&#x27; });
+  }
+});
+
+// Hızlı Fiyat Güncelleme (Talimat 2a: fiyat güncelle)
+router.patch(&#x27;/products/:id/price&#x27;, (req, res) =&gt; {
+  try {
+    const id = Number(req.params.id);
+    const { price, old_price } = req.body || {};
+    const numPrice = Number(price);
+
+    if (Number.isNaN(numPrice) || numPrice &lt; 0) {
+      return res.status(400).json({ error: &#x27;Geçerli bir fiyat giriniz.&#x27; });
+    }
+
+    const db = getDb();
+    const existing = db.prepare(&#x27;SELECT id, name, price FROM products WHERE id = ?&#x27;).get(id);
+    if (!existing) {
+      return res.status(404).json({ error: &#x27;Ürün bulunamadı.&#x27; });
+    }
+
+    // Eğer yeni fiyat eskisinden düşükse ve old_price gönderilmediyse eski fiyatı çizili fiyat olarak sakla
+    let nextOldPrice = old_price === undefined
+      ? (numPrice &lt; existing.price ? existing.price : null)
+      : (old_price === null || old_price === &#x27;&#x27; ? null : Number(old_price));
+
+    db.prepare(`
+      UPDATE products
+      SET price = ?, old_price = ?, updated_at = datetime(&#x27;now&#x27;, &#x27;localtime&#x27;)
+      WHERE id = ?
+    `).run(numPrice, nextOldPrice, id);
+
+    logAudit(db, {
+      actorId: req.user.id,
+      actorName: req.user.full_name,
+      action: &#x27;FIYAT_GUNCELLEME&#x27;,
+      targetType: &#x27;product&#x27;,
+      targetId: id,
+      details: `&quot;${existing.name}&quot; fiyatı ${existing.price.toLocaleString(&#x27;tr-TR&#x27;)} ₺ -&gt; ${numPrice.toLocaleString(&#x27;tr-TR&#x27;)} ₺ olarak güncellendi.`
+    });
+
+    const updated = db.prepare(&#x27;SELECT * FROM products WHERE id = ?&#x27;).get(id);
+    res.json({ message: &#x27;Ürün fiyatı güncellendi.&#x27;, product: updated });
+  } catch (err) {
+    res.status(500).json({ error: &#x27;Fiyat güncellenemedi.&#x27; });
+  }
+});
+
+// Satıştan Kaldır / Tekrar Satışa Al (Talimat 2a: satıştan kaldır)
+router.patch(&#x27;/products/:id/status&#x27;, (req, res) =&gt; {
+  try {
+    const id = Number(req.params.id);
+    const { is_active } = req.body || {};
+    const nextStatus = is_active ? 1 : 0;
+
+    const db = getDb();
+    const existing = db.prepare(&#x27;SELECT id, name FROM products WHERE id = ?&#x27;).get(id);
+    if (!existing) {
+      return res.status(404).json({ error: &#x27;Ürün bulunamadı.&#x27; });
+    }
+
+    db.prepare(`
+      UPDATE products
+      SET is_active = ?, updated_at = datetime(&#x27;now&#x27;, &#x27;localtime&#x27;)
+      WHERE id = ?
+    `).run(nextStatus, id);
+
+    // Satıştan kaldırılan ürün kullanıcı sepetlerinden de temizlenir
+    if (nextStatus === 0) {
+      db.prepare(&#x27;DELETE FROM cart_items WHERE product_id = ?&#x27;).run(id);
+    }
+
+    logAudit(db, {
+      actorId: req.user.id,
+      actorName: req.user.full_name,
+      action: nextStatus === 1 ? &#x27;SATISA_ALINDI&#x27; : &#x27;SATISTAN_KALDIRILDI&#x27;,
+      targetType: &#x27;product&#x27;,
+      targetId: id,
+      details: `&quot;${existing.name}&quot; ${nextStatus === 1 ? &#x27;tekrar satışa açıldı&#x27; : &#x27;satıştan kaldırıldı&#x27;}.`
+    });
+
+    res.json({
+      message: nextStatus === 1 ? &#x27;Ürün satışa açıldı.&#x27; : &#x27;Ürün satıştan kaldırıldı.&#x27;,
+      is_active: nextStatus
+    });
+  } catch (err) {
+    res.status(500).json({ error: &#x27;Satış durumu değiştirilemedi.&#x27; });
+  }
+});
+
+// Ürünü Çıkar / Kalıcı Sil (Talimat 2a: ürün çıkar)
+router.delete(&#x27;/products/:id&#x27;, (req, res) =&gt; {
+  try {
+    const id = Number(req.params.id);
+    const db = getDb();
+    const existing = db.prepare(&#x27;SELECT id, name FROM products WHERE id = ?&#x27;).get(id);
+    if (!existing) {
+      return res.status(404).json({ error: &#x27;Ürün bulunamadı.&#x27; });
+    }
+
+    db.prepare(&#x27;DELETE FROM products WHERE id = ?&#x27;).run(id);
+
+    logAudit(db, {
+      actorId: req.user.id,
+      actorName: req.user.full_name,
+      action: &#x27;URUN_SILINDI&#x27;,
+      targetType: &#x27;product&#x27;,
+      targetId: id,
+      details: `&quot;${existing.name}&quot; kalıcı olarak katalogdan çıkarıldı.`
+    });
+
+    res.json({ message: `&quot;${existing.name}&quot; katalogdan çıkarıldı.` });
+  } catch (err) {
+    res.status(500).json({ error: &#x27;Ürün silinemedi.&#x27; });
+  }
+});
+
+// ==========================================
+// 3. KULLANICI YÖNETİMİ (Tanımlama, Onaylama, Yetkilendirme)
+// ==========================================
+router.get(&#x27;/users&#x27;, (_req, res) =&gt; {
+  try {
+    const db = getDb();
+    const users = db.prepare(`
+      SELECT u.id, u.full_name, u.email, u.phone, u.address, u.role, u.status, u.created_at,
+             COUNT(DISTINCT o.id) AS order_count,
+             COALESCE(SUM(CASE WHEN o.status != &#x27;İptal Edildi&#x27; THEN o.total_amount ELSE 0 END), 0) AS total_spent
+      FROM users u
+      LEFT JOIN orders o ON o.user_id = u.id
+      GROUP BY u.id
+      ORDER BY CASE u.status WHEN &#x27;pending&#x27; THEN 0 WHEN &#x27;approved&#x27; THEN 1 ELSE 2 END, u.id DESC
+    `).all();
+    res.json({ users });</pre><h3>src/server.js — Express Uygulama Sunucusu ve Başlangıç Yapılandırması</h3><p>Express sunucusunu ayağa kaldırır, ilk çalışmada SQLite şemasını ve 16 ürünlü kataloğu otomatik oluşturur, güvenlik başlıklarını ekler ve tüm REST API ile statik mağaza/admin dosyalarını sunar.</p><pre class='code-block'>const express = require(&#x27;express&#x27;);
+const path = require(&#x27;path&#x27;);
+const { getDb } = require(&#x27;./db/database&#x27;);
+const { seedDatabase } = require(&#x27;./db/seed&#x27;);
+
+const authRoutes = require(&#x27;./routes/auth&#x27;);
+const productRoutes = require(&#x27;./routes/products&#x27;);
+const cartRoutes = require(&#x27;./routes/cart&#x27;);
+const orderRoutes = require(&#x27;./routes/orders&#x27;);
+const favoriteRoutes = require(&#x27;./routes/favorites&#x27;);
+const adminRoutes = require(&#x27;./routes/admin&#x27;);
+
+function createApp() {
+  // Veritabanını başlat ve boşsa örnek verilerle doldur
+  getDb();
+  seedDatabase({ reset: false });
+
+  const app = express();
+
+  // Temel güvenlik başlıkları
+  app.use((_req, res, next) =&gt; {
+    res.setHeader(&#x27;X-Content-Type-Options&#x27;, &#x27;nosniff&#x27;);
+    res.setHeader(&#x27;X-Frame-Options&#x27;, &#x27;SAMEORIGIN&#x27;);
+    res.setHeader(&#x27;Referrer-Policy&#x27;, &#x27;strict-origin-when-cross-origin&#x27;);
+    next();
+  });
+
+  app.use(express.json({ limit: &#x27;2mb&#x27; }));
+  app.use(express.urlencoded({ extended: true }));
+
+  // Statik dosyalar (HTML, CSS, JS, Ürün Görselleri, Yüklemeler)
+  const publicDir = path.join(__dirname, &#x27;..&#x27;, &#x27;public&#x27;);
+  app.use(express.static(publicDir));
+
+  // REST API Uç Noktaları
+  app.use(&#x27;/api/auth&#x27;, authRoutes);
+  app.use(&#x27;/api&#x27;, productRoutes);
+  app.use(&#x27;/api/cart&#x27;, cartRoutes);
+  app.use(&#x27;/api/orders&#x27;, orderRoutes);
+  app.use(&#x27;/api/favorites&#x27;, favoriteRoutes);
+  app.use(&#x27;/api/admin&#x27;, adminRoutes);
+
+  // Sağlık kontrolü
+  app.get(&#x27;/api/health&#x27;, (_req, res) =&gt; {
+    res.json({ status: &#x27;ok&#x27;, app: &#x27;AtlasPazar E-Ticaret API&#x27;, timestamp: new Date().toISOString() });
+  });
+
+  // Yönetici paneli doğrudan rota desteği
+  app.get(&#x27;/admin&#x27;, (_req, res) =&gt; {
+    res.sendFile(path.join(publicDir, &#x27;admin.html&#x27;));
+  });
+
+  // Bilinmeyen API rotaları için 404 JSON
+  app.use(&#x27;/api&#x27;, (_req, res) =&gt; {
+    res.status(404).json({ error: &#x27;İstenen API uç noktası bulunamadı.&#x27; });
+  });
+
+  // Hata yakalayıcı middleware (Multer vb.)
+  app.use((err, _req, res, _next) =&gt; {
+    if (err &amp;&amp; err.message) {
+      return res.status(400).json({ error: err.message });
+    }
+    res.status(500).json({ error: &#x27;Beklenmeyen bir sunucu hatası oluştu.&#x27; });
+  });
+
+  return app;
+}
+
+if (require.main === module) {
+  const PORT = Number(process.env.PORT) || 4000;
+  const HOST = process.env.HOST || &#x27;127.0.0.1&#x27;;
+  const app = createApp();
+  app.listen(PORT, HOST, () =&gt; {
+    console.log(`\n=======================================================`);
+    console.log(`  AtlasPazar E-Ticaret Sunucusu Calisiyor`);
+    console.log(`  Magaza   : http://localhost:${PORT}`);
+    console.log(`  Admin    : http://localhost:${PORT}/admin`);
+    console.log(`  Demo Hesaplar:`);
+    console.log(`    Admin          : admin@atlaspazar.com  / admin123`);
+    console.log(`    Onayli Musteri : ayse@atlaspazar.com   / user123`);
+    console.log(`    Onay Bekleyen  : zeynep@atlaspazar.com / user123`);
+    console.log(`=======================================================\n`);
+  });
+}
+
+module.exports = { createApp };</pre>
+
+  <div class="page-break"></div>
+  <h1>7. KAYNAKÇA</h1>
+  <ol><li>Node.js Foundation. (2026). <em>Node.js v24 Documentation — Built-in SQLite (node:sqlite) &amp; Crypto (scrypt).</em><br/>Erişim adresi: <a href='https://nodejs.org/api/'>https://nodejs.org/api/</a></li><li>Express.js Documentation. (2026). <em>Fast, unopinionated, minimalist web framework for Node.js.</em><br/>Erişim adresi: <a href='https://expressjs.com/'>https://expressjs.com/</a></li><li>SQLite Consortium. (2026). <em>SQLite Documentation &amp; Relational Database ACID Concepts.</em><br/>Erişim adresi: <a href='https://www.sqlite.org/docs.html'>https://www.sqlite.org/docs.html</a></li><li>Jones, M., Bradley, J., &amp; Sakimura, N. (2015). <em>JSON Web Token (JWT) — RFC 7519. Internet Engineering Task Force (IETF).</em><br/>Erişim adresi: <a href='https://datatracker.ietf.org/doc/html/rfc7519'>https://datatracker.ietf.org/doc/html/rfc7519</a></li><li>OWASP Foundation. (2025). <em>OWASP Top Ten Web Application Security Risks.</em><br/>Erişim adresi: <a href='https://owasp.org/www-project-top-ten/'>https://owasp.org/www-project-top-ten/</a></li><li>Fielding, R. T. (2000). <em>Architectural Styles and the Design of Network-based Software Architectures. University of California, Irvine.</em></li><li>Sandhu, R. S., Coyne, E. J., Feinstein, H. L., &amp; Youman, C. E. (1996). <em>Role-Based Access Control Models. IEEE Computer, 29(2), 38–47.</em></li><li>Sommerville, I. (2016). <em>Software Engineering (10th ed.). Pearson Education.</em></li></ol>
+</body>
+</html>
